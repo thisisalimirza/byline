@@ -3285,6 +3285,13 @@ function parseArticle(raw) {
   };
 }
 
+// The user's own API key, if the (now removed) #apiKey input exists. Returns ''
+// when the element is absent so the preview does not throw.
+function _ownApiKey() {
+  const el = document.getElementById('apiKey');
+  return el ? (el.value || '').trim() : '';
+}
+
 function openPreview() {
   const raw = document.getElementById('out6').textContent;
   if (!raw || raw.startsWith('Waiting')) return;
@@ -3386,7 +3393,7 @@ function openPreview() {
   // Update revision cost note based on auth mode
   const _revCostNote = document.getElementById('revisionCostNote');
   if (_revCostNote) {
-    const _hasOwnKey = (document.getElementById('apiKey').value || '').trim().length > 0;
+    const _hasOwnKey = _ownApiKey().length > 0;
     _revCostNote.textContent = _hasOwnKey
       ? 'Uses your API key, no credit cost.'
       : 'Uses 1 credit per revision.';
@@ -3437,7 +3444,7 @@ function closePreview() {
 // ── AI SEO Analysis ───────────────────────────────────────────────────────────
 async function runAiSeoAnalysis(title, meta, body, keyword) {
   try {
-    const apiKey = (document.getElementById('apiKey').value || '').trim();
+    const apiKey = _ownApiKey();
     const resp = await fetch('/api/seo-score', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
