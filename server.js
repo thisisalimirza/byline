@@ -121,9 +121,11 @@ async function storageDel(key) {
 }
 async function storageIncr(key, ttlSec) {
   if (redis) {
-    const val = await redis.incr(key);
-    if (val === 1 && ttlSec) await redis.expire(key, ttlSec);
-    return val;
+    try {
+      const val = await redis.incr(key);
+      if (val === 1 && ttlSec) await redis.expire(key, ttlSec);
+      return val;
+    } catch (e) { kvFailed('incr', e); }
   }
   const curr = (memGet(key) || 0) + 1;
   const prev = _mem.get(key);
