@@ -891,7 +891,7 @@ app.post('/api/start-run', optionalAuth, rateLimit('generation'), async (req, re
   let entry = await storageGet(`credit:${creditToken}`);
   if (!entry && stripe) {
     try {
-      const found = await stripe.checkout.sessions.search({
+      const found = await selfserve.searchCheckoutSessions(stripe, {
         query: `metadata['guest_token']:'${String(creditToken).replace(/'/g, '')}' AND status:'complete'`,
         limit: 1,
       });
