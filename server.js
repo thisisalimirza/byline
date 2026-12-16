@@ -1966,6 +1966,22 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Daily cron (see vercel.json) reads and writes one key so the Redis store keeps
+// receiving requests. Upstash archives free stores after about 30 days idle.
+app.get('/api/kv-keepalive', async (req, res) => {
+  if (!redis) return res.status(503).json({ ok: false, kv: 'not configured' });
+  try {
+    const stamp = new Date().toISOString();
+    await redis.set('keepalive:last', stamp);
+    const readBack = await redis.get('keepalive:last');
+    if (readBack !== stamp) throw new Error('read-back mismatch');
+    res.json({ ok: true, kv: 'reachable' });
+  } catch (e) {
+    console.error('KV keepalive failed:', e.message);
+    res.status(503).json({ ok: false, kv: 'unreachable' });
+  }
+});
+
 // ══════════════════════════════════════════════════════════════════════════════
 // 404 HANDLER
 // ══════════════════════════════════════════════════════════════════════════════
