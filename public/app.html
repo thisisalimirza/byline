@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Byline — Article studio</title>
+<title>Byline: Article studio</title>
 <meta name="description" content="Write an article. Add a topic and keyword, then generate.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://bylineblogs.com/app">
@@ -1758,20 +1758,19 @@
 
 <!-- Sticky completion bar — shown when pipeline finishes -->
 <div id="completionBar">
-  <div class="completion-bar-icon">✦</div>
+  
   <div class="completion-bar-text">
     <div class="completion-bar-title">Your article is ready</div>
-    <div class="completion-bar-sub">Copy, export, or preview it before closing — articles aren't saved yet.</div>
+    <div class="completion-bar-sub">Drafts save in this browser.</div>
   </div>
-  <button class="completion-bar-btn" onclick="openPreview()">Preview →</button>
-  <button class="completion-bar-dismiss" onclick="document.getElementById('completionBar').classList.remove('visible');document.getElementById('completionBarSpacer').style.height='0'" title="Dismiss">✕</button>
+  <button class="completion-bar-btn" onclick="openPreview()">Preview</button>
+  <button class="completion-bar-dismiss" onclick="document.getElementById('completionBar').classList.remove('visible');document.getElementById('completionBarSpacer').style.height='0'" title="Dismiss" aria-label="Dismiss">✕</button>
 </div>
 
 <!-- TEMP: remove this banner once Supabase persistence is added -->
 <div id="saveBanner">
-  <span>⚠</span>
-  <span><strong>Your article isn't saved yet.</strong> Copy or export it before closing — a save-to-dashboard feature is coming soon.</span>
-  <button id="saveBanner-dismiss" onclick="document.getElementById('saveBanner').classList.remove('visible')">✕</button>
+  <span>Drafts save in this browser.</span>
+  <button id="saveBanner-dismiss" onclick="document.getElementById('saveBanner').classList.remove('visible')" aria-label="Dismiss">✕</button>
 </div>
 <!-- end TEMP -->
 
@@ -1831,8 +1830,8 @@
         <div>
           <div class="field-label">Quality</div>
           <select id="model">
-            <option value="claude-opus-4-6">Best</option>
-            <option value="claude-sonnet-4-6" selected>Fast</option>
+            <option value="claude-opus-4-6">Higher</option>
+            <option value="claude-sonnet-4-6" selected>Standard</option>
           </select>
         </div>
       </div>
@@ -1864,7 +1863,7 @@
       <div class="product-fields inactive" id="productFields">
         <div>
           <div class="field-label">What it does</div>
-          <textarea id="productDesc" rows="2" placeholder="e.g. a CRM for small sales teams — closes deals faster without Salesforce's complexity"></textarea>
+          <textarea id="productDesc" rows="2" placeholder="e.g. a CRM for small sales teams that closes deals faster without Salesforce's complexity"></textarea>
         </div>
         <div>
           <div class="field-label">Website URL (optional)</div>
@@ -1885,7 +1884,7 @@
           </button>
           <button class="promo-btn style-ctx" id="promoContextual" onclick="setPromo('contextual')">
             <span class="promo-name">Contextual</span>
-            <span class="promo-desc">problem → solution</span>
+            <span class="promo-desc">from problem to solution</span>
           </button>
           <button class="promo-btn style-conv" id="promoConvert" onclick="setPromo('convert')">
             <span class="promo-name">Convert</span>
@@ -1975,7 +1974,7 @@
   </div><!-- /sidebar-scroll -->
 
   <div class="sidebar-footer">
-    <button class="run-btn" id="runBtn" onclick="runPipeline()">✦ Generate</button>
+    <button class="run-btn" id="runBtn" onclick="runPipeline()">Generate</button>
   </div>
 
   </aside>
@@ -1989,7 +1988,7 @@
       <div class="agent-panel-header">
         <div class="agent-step-num">1</div>
         <span class="agent-label label-1">Planning</span>
-        <span class="agent-status-pill" id="pill1">—</span>
+        <span class="agent-status-pill" id="pill1"></span>
       </div>
       <div class="agent-panel-body">
         <div class="agent-output-text empty-state" id="out1">Add a topic and keyword, then generate.</div>
@@ -2000,7 +1999,7 @@
       <div class="agent-panel-header">
         <div class="agent-step-num">2</div>
         <span class="agent-label label-2">Research</span>
-        <span class="agent-status-pill" id="pill2">—</span>
+        <span class="agent-status-pill" id="pill2"></span>
       </div>
       <div class="agent-panel-body">
         <div class="agent-output-text" id="out2"></div>
@@ -2011,7 +2010,7 @@
       <div class="agent-panel-header">
         <div class="agent-step-num">3</div>
         <span class="agent-label label-3">Writing</span>
-        <span class="agent-status-pill" id="pill3">—</span>
+        <span class="agent-status-pill" id="pill3"></span>
       </div>
       <div class="agent-panel-body">
         <div class="agent-output-text" id="out3"></div>
@@ -2022,7 +2021,7 @@
       <div class="agent-panel-header">
         <div class="agent-step-num">4</div>
         <span class="agent-label label-4">SEO</span>
-        <span class="agent-status-pill" id="pill4">—</span>
+        <span class="agent-status-pill" id="pill4"></span>
       </div>
       <div class="agent-panel-body">
         <div class="agent-output-text" id="out4"></div>
@@ -2033,7 +2032,7 @@
       <div class="agent-panel-header">
         <div class="agent-step-num">5</div>
         <span class="agent-label label-5">Refining</span>
-        <span class="agent-status-pill" id="pill5">—</span>
+        <span class="agent-status-pill" id="pill5"></span>
       </div>
       <div class="agent-panel-body">
         <div class="agent-output-text" id="out5"></div>
@@ -2044,9 +2043,9 @@
       <div class="agent-panel-header">
         <div class="agent-step-num">6</div>
         <span class="agent-label label-6">Humanizing</span>
-        <span class="agent-status-pill" id="pill6">—</span>
+        <span class="agent-status-pill" id="pill6"></span>
         <button class="copy-btn" id="copyBtn" onclick="copyArticle()">Copy</button>
-        <button class="preview-article-btn" id="previewBtn" onclick="openPreview()">Preview →</button>
+        <button class="preview-article-btn" id="previewBtn" onclick="openPreview()">Preview</button>
       </div>
       <div class="agent-panel-body">
         <div class="agent-output-text" id="out6"></div>
@@ -2077,14 +2076,14 @@
 <div class="preview-overlay" id="previewOverlay">
 
   <div class="preview-topbar">
-    <button class="preview-back-btn" onclick="closePreview()">← Back to editor</button>
+    <button class="preview-back-btn" onclick="closePreview()">Back to editor</button>
     <span class="preview-topbar-label">article preview</span>
     <button class="save-draft-btn" id="saveDraftBtn" onclick="saveDraft()">Save draft</button>
     <div class="preview-topbar-stats">
-      <div class="preview-stat" id="statWords">words: <span id="previewWordCount">—</span></div>
-      <div class="preview-stat" id="statRead">read: <span id="previewReadTime">—</span></div>
-      <div class="preview-stat" id="statTitleLen">title: <span id="previewTitleLen">—</span> chars</div>
-      <div class="preview-stat" id="statMetaLen">meta: <span id="previewMetaLen">—</span> chars</div>
+      <div class="preview-stat" id="statWords">words: <span id="previewWordCount"></span></div>
+      <div class="preview-stat" id="statRead">read: <span id="previewReadTime"></span></div>
+      <div class="preview-stat" id="statTitleLen">title: <span id="previewTitleLen"></span> chars</div>
+      <div class="preview-stat" id="statMetaLen">meta: <span id="previewMetaLen"></span> chars</div>
     </div>
   </div>
 
@@ -2116,14 +2115,14 @@
             <div class="preview-seo-eyebrow">analysis</div>
             <div class="preview-seo-title">SEO report</div>
           </div>
-          <span class="seo-score-pill neutral" id="seoScorePill">—</span>
+          <span class="seo-score-pill neutral" id="seoScorePill"></span>
         </div>
 
         <div class="preview-seo-metrics">
           <div class="seo-metric-block">
             <div class="seo-metric-label">
               Title Length
-              <span class="seo-metric-val" id="seoTitleVal">—</span>
+              <span class="seo-metric-val" id="seoTitleVal"></span>
             </div>
             <div class="seo-metric-track">
               <div class="seo-metric-fill" id="seoBarTitle"></div>
@@ -2134,7 +2133,7 @@
           <div class="seo-metric-block">
             <div class="seo-metric-label">
               Meta Description
-              <span class="seo-metric-val" id="seoMetaVal">—</span>
+              <span class="seo-metric-val" id="seoMetaVal"></span>
             </div>
             <div class="seo-metric-track">
               <div class="seo-metric-fill" id="seoBarMeta"></div>
@@ -2145,7 +2144,7 @@
           <div class="seo-metric-block">
             <div class="seo-metric-label">
               Word count
-              <span class="seo-metric-val" id="seoWordsVal">—</span>
+              <span class="seo-metric-val" id="seoWordsVal"></span>
             </div>
             <div class="seo-metric-track">
               <div class="seo-metric-fill" id="seoBarWords"></div>
@@ -2156,7 +2155,7 @@
           <div class="seo-metric-block">
             <div class="seo-metric-label">
               H2 Subheadings
-              <span class="seo-metric-val" id="seoH2Val">—</span>
+              <span class="seo-metric-val" id="seoH2Val"></span>
             </div>
             <div class="seo-metric-track">
               <div class="seo-metric-fill" id="seoBarH2"></div>
@@ -2176,7 +2175,6 @@
     <div class="revision-wrap" id="revisionWrap">
       <div class="revision-card">
         <div class="revision-hd">
-          <div class="revision-icon">✦</div>
           <div>
             <div class="revision-eyebrow">refine</div>
             <div class="revision-title">Revise this article</div>
@@ -2186,7 +2184,7 @@
           <textarea class="revision-input" id="revisionInput"
             placeholder="e.g. Make it more conversational, add a section on pricing, shorten by 200 words…"
             rows="2"></textarea>
-          <button class="revision-btn" id="revisionBtn" onclick="reviseArticle()">Revise →</button>
+          <button class="revision-btn" id="revisionBtn" onclick="reviseArticle()">Revise</button>
         </div>
         <div class="revision-cost-note" id="revisionCostNote">Uses 1 credit per revision.</div>
         <div class="revision-status" id="revisionStatus"></div>
@@ -2205,7 +2203,7 @@
           </div>
         </div>
         <div class="remix-body">
-          <p class="remix-desc">Turn your article into a different format — ready to post anywhere.</p>
+          <p class="remix-desc">Turn your article into a different format, ready to post anywhere.</p>
           <div class="remix-formats">
             <button class="remix-chip" id="remixChip-linkedin" onclick="generateRemix('linkedin')">
               <div class="remix-chip-icon li">in</div>
@@ -2218,7 +2216,7 @@
               <div class="remix-chip-icon ugc">▶</div>
               <div>
                 <div class="remix-chip-label">UGC / TikTok Script</div>
-                <div class="remix-chip-sub">Hook → payoff → CTA</div>
+                <div class="remix-chip-sub">Hook, payoff, then CTA</div>
               </div>
             </button>
             <button class="remix-chip" id="remixChip-thread" onclick="generateRemix('thread')">
@@ -2257,8 +2255,7 @@
 
         <!-- TEMP: remove once Supabase persistence is added -->
         <div style="display:flex;align-items:center;gap:8px;background:rgba(212,133,74,0.1);border:1px solid rgba(212,133,74,0.28);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#6b5a3e;line-height:1.5;">
-          <span style="font-size:13px;flex-shrink:0;">⚠</span>
-          <span><strong style="color:#3d2b0f;font-weight:600;">Copy or save this article before you close.</strong> Articles aren't stored yet — they'll be gone when you close the tab.</span>
+          <span>Drafts save in this browser.</span>
         </div>
         <!-- end TEMP -->
 
@@ -2291,7 +2288,7 @@
           <div class="pdf-panel" id="pdfPanel">
             <div class="pdf-panel-hd">
               <div class="pdf-panel-title">PDF Style</div>
-              <div class="pdf-panel-sub">Customize before downloading — your choices are remembered.</div>
+              <div class="pdf-panel-sub">Customize before downloading. Your choices are remembered.</div>
             </div>
             <div class="pdf-panel-body">
               <div>
@@ -2330,9 +2327,9 @@
         <!-- WordPress -->
         <div class="impl-tab-body" id="implTabWP">
           <ol class="impl-steps">
-            <li>In WordPress, go to <code>Posts → Add New</code></li>
+            <li>In WordPress, go to <code>Posts</code>, then <code>Add New</code></li>
             <li>Paste the title into the title field at the top of the editor</li>
-            <li>In Gutenberg, add a <code>Classic</code> block and paste the article body — this preserves H2 headings and paragraph structure cleanly</li>
+            <li>In Gutenberg, add a <code>Classic</code> block and paste the article body. This preserves H2 headings and paragraph structure cleanly</li>
             <li>If you have <strong>Yoast SEO</strong> or <strong>Rank Math</strong>, scroll to the SEO panel and paste the meta description into the "Meta Description" field</li>
             <li>Set a featured image, assign a category, and add 3–5 tags related to the keyword</li>
             <li>Hit <code>Preview</code> to check formatting, then <code>Publish</code></li>
@@ -2350,17 +2347,17 @@
             <li>Set a clean URL slug using the target keyword, lowercase and hyphenated (e.g. <code>local-seo-small-business</code>)</li>
             <li>Publish the item, then submit the URL to Google Search Console for faster indexing</li>
           </ol>
-          <p class="impl-note">If your Rich Text element uses custom styles in the Designer, make sure H2 and paragraph styles are defined in your global CMS styles — otherwise pasted headings may inherit unexpected styling.</p>
+          <p class="impl-note">If your Rich Text element uses custom styles in the Designer, make sure H2 and paragraph styles are defined in your global CMS styles. Otherwise pasted headings may inherit unexpected styling.</p>
         </div>
 
         <!-- Ghost / Substack -->
         <div class="impl-tab-body" id="implTabGhost">
           <ol class="impl-steps">
-            <li><strong>Ghost:</strong> Go to <code>Posts → New Post</code> and paste the title at the top</li>
-            <li>Ghost supports Markdown natively — paste the Markdown version directly into the editor for the cleanest result</li>
+            <li><strong>Ghost:</strong> Go to <code>Posts</code>, then <code>New Post</code> and paste the title at the top</li>
+            <li>Ghost supports Markdown natively, so paste the Markdown version directly into the editor for the cleanest result</li>
             <li>Open the settings gear, expand <code>Meta data</code>, and paste the meta description plus a custom slug</li>
             <li><strong>Substack:</strong> Create a new post, paste the title into the subject line, and paste the body into the editor</li>
-            <li>For Substack, the title doubles as the email subject line — make sure it creates curiosity without being clickbait</li>
+            <li>For Substack, the title doubles as the email subject line, so make sure it creates curiosity without being clickbait</li>
             <li>Add a header image and publish (or schedule for your audience's peak open time)</li>
           </ol>
           <p class="impl-note">Ghost's Markdown editor renders the article live as you paste, so you can spot formatting issues before publishing.</p>
@@ -2375,13 +2372,13 @@
         <div class="impl-tab-body" id="implTabCMS">
           <ol class="impl-steps">
             <li><strong>Title:</strong> The text after <code>TITLE:</code> goes into your CMS title or headline field</li>
-            <li><strong>Meta description:</strong> The text after <code>META:</code> goes into your SEO plugin or CMS meta field — keep it under 160 characters</li>
+            <li><strong>Meta description:</strong> The text after <code>META:</code> goes into your SEO plugin or CMS meta field. Keep it under 160 characters</li>
             <li><strong>Body:</strong> Everything after the <code>---</code> divider is the article. Paste it into your rich text or body field</li>
             <li><strong>URL slug:</strong> Use the target keyword, lowercase and hyphenated (e.g. <code>local-seo-small-business</code>)</li>
-            <li><strong>Internal links:</strong> After publishing, edit the post and add 2–3 links to relevant pages on your site — this distributes page authority</li>
-            <li><strong>Indexing:</strong> Submit the URL in Google Search Console under <code>URL Inspection → Request Indexing</code> to get it crawled within hours</li>
+            <li><strong>Internal links:</strong> After publishing, edit the post and add 2–3 links to relevant pages on your site. This distributes page authority</li>
+            <li><strong>Indexing:</strong> Submit the URL in Google Search Console under <code>URL Inspection</code>, then <code>Request Indexing</code> to get it crawled within hours</li>
           </ol>
-          <p class="impl-note">For faster ranking: share the published URL in 1–2 relevant communities or newsletters within the first week — early traffic signals freshness to Google's algorithm.</p>
+          <p class="impl-note">For faster ranking: share the published URL in 1–2 relevant communities or newsletters within the first week. Early traffic signals freshness to Google's algorithm.</p>
         </div>
 
       </div>
@@ -2872,12 +2869,12 @@ async function purchaseCredits() {
     } else {
       showError(d.error || 'Could not create checkout session.');
       btn.disabled = false;
-      btn.textContent = 'Buy with Card →';
+      btn.textContent = 'Buy with card';
     }
   } catch(e) {
     showError('Network error. Please try again.');
     btn.disabled = false;
-    btn.textContent = 'Buy with Card →';
+    btn.textContent = 'Buy with card';
   }
 }
 
@@ -3081,7 +3078,7 @@ async function runPipeline() {
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ creditToken: _creditToken }),
       });
-      if (r.status === 402) { openCreditsModal(true); btn2.disabled = false; btn2.textContent = '✦ Generate'; return; }
+      if (r.status === 402) { openCreditsModal(true); btn2.disabled = false; btn2.textContent = 'Generate'; return; }
       if (!r.ok) {
         const d = await r.json().catch(() => ({}));
         throw new Error(d.error || 'The article did not start. Try again in a moment.');
@@ -3092,7 +3089,7 @@ async function runPipeline() {
     } catch (e) {
       showError(e.message);
       document.getElementById('runBtn').disabled = false;
-      document.getElementById('runBtn').textContent = '✦ Generate';
+      document.getElementById('runBtn').textContent = 'Generate';
       return;
     }
   } else {
@@ -3117,7 +3114,7 @@ async function runPipeline() {
 
   // Reset all panels
   for (let i = 1; i <= 6; i++) {
-    setPipeNode(i, null); setPanel(i, null); setPill(i, '—', false);
+    setPipeNode(i, null); setPanel(i, null); setPill(i, '', false);
   }
   setOutput(1, '', false);
   setOutput(2, '', false);
@@ -3144,7 +3141,7 @@ async function runPipeline() {
       `Topic: ${topic}${keywordNote}${audienceNote}\nArticle type: ${articleType}\nTone preference: ${tone}${strategistNote}`,
       out1El, 1
     );
-    setPipeNode(1, 'done'); setPanel(1, null); setPill(1, 'done ✓', false); setProgress(1);
+    setPipeNode(1, 'done'); setPanel(1, null); setPill(1, 'done', false); setProgress(1);
     markPanelDone(1);
 
     // ── Agent 2: Researcher ──
@@ -3156,7 +3153,7 @@ async function runPipeline() {
       `Topic: ${topic}${keywordNote}${audienceNote}\nArticle type: ${articleType}\n\nStrategic brief:\n${brief}`,
       out2El, 2
     );
-    setPipeNode(2, 'done'); setPanel(2, null); setPill(2, 'done ✓', false); setProgress(2);
+    setPipeNode(2, 'done'); setPanel(2, null); setPill(2, 'done', false); setProgress(2);
     markPanelDone(2);
 
     // ── Agent 3: Writer ──
@@ -3168,7 +3165,7 @@ async function runPipeline() {
       `Topic: ${topic}${keywordNote}${audienceNote}\nArticle type: ${articleType}\nTone: ${tone}\n\nStrategic brief:\n${brief}\n\nResearch notes:\n${research}${writerProductCtx}`,
       out3El, 3
     );
-    setPipeNode(3, 'done'); setPanel(3, null); setPill(3, 'done ✓', false); setProgress(3);
+    setPipeNode(3, 'done'); setPanel(3, null); setPill(3, 'done', false); setProgress(3);
     markPanelDone(3);
 
     // ── Agent 4: SEO Editor ──
@@ -3180,7 +3177,7 @@ async function runPipeline() {
       `Target keyword: ${keyword || topic}${productUrl ? '\nIf a link to "' + productUrl + '" appears in the article, check that the anchor text reads naturally — not as forced SEO text.' : ''}\n\nArticle to edit:\n\n${draft}`,
       out4El, 4
     );
-    setPipeNode(4, 'done'); setPanel(4, null); setPill(4, 'done ✓', false); setProgress(4);
+    setPipeNode(4, 'done'); setPanel(4, null); setPill(4, 'done', false); setProgress(4);
     markPanelDone(4);
 
     // Extract TITLE/META + body from SEO output so downstream agents only touch prose
@@ -3196,7 +3193,7 @@ async function runPipeline() {
       seoBodyOnly,
       out5El, 5
     );
-    setPipeNode(5, 'done'); setPanel(5, null); setPill(5, 'done ✓', false); setProgress(5);
+    setPipeNode(5, 'done'); setPanel(5, null); setPill(5, 'done', false); setProgress(5);
     markPanelDone(5);
 
     // ── Agent 6: Voice Humanizer ──
@@ -3212,7 +3209,7 @@ async function runPipeline() {
     // Reconstruct TITLE/META header from SEO agent + humanized body from Agent 6
     const humanizedBody = out6El.textContent.trim();
     out6El.textContent = `TITLE: ${seoTitle || topic}\nMETA: ${seoMeta || ''}\n\n---\n\n${humanizedBody}`;
-    setPipeNode(6, 'done'); setPanel(6, null); setPill(6, 'done ✓', false); setProgress(6);
+    setPipeNode(6, 'done'); setPanel(6, null); setPill(6, 'done', false); setProgress(6);
 
     document.getElementById('copyBtn').classList.add('visible');
     document.getElementById('previewBtn').classList.add('visible');
@@ -3222,12 +3219,12 @@ async function runPipeline() {
 
   } catch(err) {
     showError('Error: ' + err.message);
-    for (let i = 1; i <= 6; i++) { setPill(i, '—', false); setPanel(i, null); setPipeNode(i, null); }
+    for (let i = 1; i <= 6; i++) { setPill(i, '', false); setPanel(i, null); setPipeNode(i, null); }
   }
 
   outputArea.removeEventListener('scroll', _checkUserScroll);
   btn.disabled = false;
-  btn.textContent = '✦ Generate';
+  btn.textContent = 'Generate';
 }
 
 // ── Preview helpers ──────────────────────────────────────────────────────────
@@ -3305,7 +3302,7 @@ function openPreview() {
   const metaClass  = metaLen  >= 140 && metaLen  <= 165 ? 'seo-good' : metaLen  < 140 ? 'seo-warn' : 'seo-bad';
 
   // Populate article
-  document.getElementById('previewTitle').textContent    = title || '(No title parsed — check agent 5 output format)';
+  document.getElementById('previewTitle').textContent    = title || '(No title parsed, check agent 5 output format)';
   document.getElementById('previewMetaDesc').textContent = meta  || '(No meta description parsed)';
   document.getElementById('previewContent').innerHTML    = markdownToHtml(body);
 
@@ -3373,7 +3370,7 @@ function openPreview() {
     // Skeleton score pill
     const pill = document.getElementById('seoScorePill');
     if (pill) {
-      pill.textContent = '—';
+      pill.textContent = '';
       pill.className   = 'seo-score-pill skel';
     }
   } catch(seoErr) {
@@ -3391,7 +3388,7 @@ function openPreview() {
   if (_revCostNote) {
     const _hasOwnKey = (document.getElementById('apiKey').value || '').trim().length > 0;
     _revCostNote.textContent = _hasOwnKey
-      ? 'Uses your API key — no credit cost.'
+      ? 'Uses your API key, no credit cost.'
       : 'Uses 1 credit per revision.';
   }
   // Reset revision UI state
@@ -3491,7 +3488,7 @@ async function runAiSeoAnalysis(title, meta, body, keyword) {
       if (el && color) el.className = 'seo-metric-fill ' + color;
     });
     const pill = document.getElementById('seoScorePill');
-    if (pill) { pill.textContent = '—'; pill.className = 'seo-score-pill neutral'; }
+    if (pill) { pill.textContent = ''; pill.className = 'seo-score-pill neutral'; }
     const container = document.getElementById('seoBadgesContainer');
     if (container) {
       container.innerHTML = '<div style="font-size:12px;color:#999;padding:8px 0;">SEO analysis unavailable</div>';
@@ -3624,7 +3621,7 @@ Do not add commentary, preamble, or explanations — only the revised article.`;
       // Refresh the full preview (stats, SEO, content)
       openPreview();
 
-      statusEl.textContent = 'Article updated ✓ — scroll up to see changes.';
+      statusEl.textContent = 'Article updated. Scroll up to see changes.';
       statusEl.style.display = 'block';
       streamEl.classList.remove('visible');
       document.getElementById('revisionInput').value = '';
@@ -3640,7 +3637,7 @@ Do not add commentary, preamble, or explanations — only the revised article.`;
   }
 
   btn.disabled = false;
-  btn.textContent = 'Revise →';
+  btn.textContent = 'Revise';
 }
 
 // ── Article Remixer ───────────────────────────────────────────────────────────
@@ -3819,7 +3816,7 @@ async function generateRemix(format) {
       }
     }
 
-    statusEl.textContent = 'Done ✓';
+    statusEl.textContent = 'Done';
     copyBtn.style.display = 'block';
     copyBtn.dataset.content = result;
 
@@ -3836,7 +3833,7 @@ function copyRemix(btn) {
   if (!text) return;
   navigator.clipboard.writeText(text).then(() => {
     const orig = btn.textContent;
-    btn.textContent = 'Copied ✓';
+    btn.textContent = 'Copied';
     setTimeout(() => btn.textContent = orig, 1800);
   });
 }
@@ -3869,7 +3866,7 @@ function saveDraft() {
 
   const btn = document.getElementById('saveDraftBtn');
   btn.classList.add('saved');
-  btn.textContent = 'Saved \u2713';
+  btn.textContent = 'Saved';
   setTimeout(() => { btn.classList.remove('saved'); btn.textContent = 'Save Draft'; }, 2500);
 
   showDraftToast();
@@ -3896,7 +3893,7 @@ function renderDraftsTab() {
     p.textContent = "Save a draft and it'll show up here.";
     const note = document.createElement('div');
     note.className = 'draft-local-note';
-    note.textContent = '\uD83D\uDCBE Drafts live in your browser\u2019s local storage \u2014 this device only, not synced across devices.';
+    note.textContent = 'Drafts save in this browser.';
     container.appendChild(p);
     container.appendChild(note);
     return;
@@ -3951,8 +3948,7 @@ function renderDraftsTab() {
 
   const note = document.createElement('div');
   note.className = 'draft-local-note';
-  note.textContent = '\uD83D\uDCBE ' + drafts.length + ' draft' + (drafts.length > 1 ? 's' : '') +
-    ' in your browser\u2019s local storage \u2014 this device only.';
+  note.textContent = 'Drafts save in this browser.';
   container.appendChild(note);
 }
 
@@ -4272,7 +4268,7 @@ ${fc.headLink}
 <body>
 
 <div class="screen-bar no-print">
-  <span style="flex:1;color:#aaa;font-size:12px;">Use your browser's Print dialog → <strong style="color:#fff">Save as PDF</strong></span>
+  <span style="flex:1;color:#aaa;font-size:12px;">Use your browser's Print dialog, then choose <strong style="color:#fff">Save as PDF</strong></span>
   <button class="screen-bar-btn primary" onclick="window.print()">Save as PDF</button>
   <button class="screen-bar-btn secondary" onclick="window.close()">Close</button>
 </div>
@@ -4433,7 +4429,7 @@ function saveProduct() {
 
   // Flash feedback
   const btn = document.getElementById('productSaveBtn');
-  btn.textContent = 'Saved ✓';
+  btn.textContent = 'Saved';
   btn.classList.add('updated');
   setTimeout(() => updateProductSaveBtn(), 1800);
 }
@@ -4551,7 +4547,7 @@ function renderDraftsDash() {
 
     const openBtn = document.createElement('button');
     openBtn.className = 'draft-card-open';
-    openBtn.textContent = 'Open →';
+    openBtn.textContent = 'Open';
     openBtn.addEventListener('click', (e) => { e.stopPropagation(); openDraftPreview(d.id); });
 
     // Delete X button (visible on hover)
@@ -4559,6 +4555,7 @@ function renderDraftsDash() {
     deleteX.className = 'draft-card-delete';
     deleteX.title = 'Delete draft';
     deleteX.textContent = '✕';
+    deleteX.setAttribute('aria-label', 'Delete draft');
     deleteX.addEventListener('click', (e) => {
       e.stopPropagation();
       deleteDraft(d.id);
@@ -4948,14 +4945,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 <!-- Draft toast notification -->
 <div class="draft-toast" id="draftToast">
-  <div class="draft-toast-title">Draft saved ✓</div>
-  <div class="draft-toast-note">Stored in your browser only — won't sync across devices or browsers.</div>
+  <div class="draft-toast-title">Draft saved</div>
+  <div class="draft-toast-note">Drafts save in this browser.</div>
 </div>
 
 <!-- Sign-in Modal -->
 <div class="modal-overlay signin-modal" id="signinModal" onclick="handleSigninBackdrop(event)">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeSigninModal()">✕</button>
+    <button class="modal-close" onclick="closeSigninModal()" aria-label="Close">✕</button>
     <h2 class="signin-title">Sign in to Byline</h2>
     <p class="signin-sub">Save your work across devices and manage your credits in one place.</p>
     
@@ -4984,10 +4981,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 <!-- Buy Credits Modal -->
 <div class="modal-overlay" id="creditsModal" onclick="handleModalBackdrop(event)">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeCreditsModal()">✕</button>
+    <button class="modal-close" onclick="closeCreditsModal()" aria-label="Close">✕</button>
 
     <div class="new-credits-banner" id="newCreditsBanner">
-      ✓ Payment successful — articles added to your account.
+      Payment successful. Your articles have been added.
     </div>
 
     <div class="modal-eyebrow">Byline</div>
@@ -5008,7 +5005,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="pack-per">$0.40 each</div>
       </div>
       <div class="pack-card selected" id="pack-studio" onclick="selectPack('studio')">
-        <div class="pack-badge">Best value</div>
         <div class="pack-credits">75</div>
         <div class="pack-label">articles</div>
         <div class="pack-price">$25</div>
@@ -5016,7 +5012,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
     </div>
 
-    <button class="modal-cta" id="modalCta" onclick="purchaseCredits()">Buy credits →</button>
+    <button class="modal-cta" id="modalCta" onclick="purchaseCredits()">Buy credits</button>
 
     <p class="modal-storage-note" id="modalStorageNote">
       Secure payment via Stripe. Credits are added instantly.
