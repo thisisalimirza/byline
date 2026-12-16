@@ -81,17 +81,42 @@ try {
 
 const _mem = new Map();
 
+// If the KV store is unreachable, fall back to per-instance memory instead of
+// throwing a 500. Credit balances are also kept in Stripe metadata, and the
+// guest-token lookup in /api/start-run recovers them from there.
+let kvDownLoggedAt = 0;
+function kvFailed(op, e) {
+  const now = Date.now();
+  if (now - kvDownLoggedAt > 60000) {
+    kvDownLoggedAt = now;
+    console.error(`KV ${op} failed, using in-memory fallback:`, e.message);
+  }
+}
+function memGet(key) {
+  const hit = _mem.get(key);
+  if (hit && hit.expiresAt && hit.expiresAt <= Date.now()) { _mem.delete(key); return null; }
+  return hit ? hit.value : null;
+}
+function memSet(key, val, ttlSec) {
+  _mem.set(key, { value: val, expiresAt: ttlSec ? Date.now() + ttlSec * 1000 : 0 });
+}
+
 async function storageGet(key) {
-  if (redis) return redis.get(key);
-  return _mem.get(key) ?? null;
+  if (redis) {
+    try { return await redis.get(key); } catch (e) { kvFailed('get', e); }
+  }
+  return memGet(key);
 }
 async function storageSet(key, val, ttlSec) {
-  if (redis) return ttlSec ? redis.set(key, val, { ex: ttlSec }) : redis.set(key, val);
-  _mem.set(key, val);
-  if (ttlSec) setTimeout(() => _mem.delete(key), ttlSec * 1000);
+  if (redis) {
+    try { return await (ttlSec ? redis.set(key, val, { ex: ttlSec }) : redis.set(key, val)); } catch (e) { kvFailed('set', e); }
+  }
+  memSet(key, val, ttlSec);
 }
 async function storageDel(key) {
-  if (redis) return redis.del(key);
+  if (redis) {
+    try { return await redis.del(key); } catch (e) { kvFailed('del', e); }
+  }
   _mem.delete(key);
 }
 async function storageIncr(key, ttlSec) {
@@ -100,9 +125,9 @@ async function storageIncr(key, ttlSec) {
     if (val === 1 && ttlSec) await redis.expire(key, ttlSec);
     return val;
   }
-  const curr = (_mem.get(key) || 0) + 1;
-  _mem.set(key, curr);
-  if (ttlSec && curr === 1) setTimeout(() => _mem.delete(key), ttlSec * 1000);
+  const curr = (memGet(key) || 0) + 1;
+  const prev = _mem.get(key);
+  _mem.set(key, { value: curr, expiresAt: curr === 1 || !prev ? (ttlSec ? Date.now() + ttlSec * 1000 : 0) : prev.expiresAt });
   return curr;
 }
 
