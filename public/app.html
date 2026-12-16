@@ -2605,6 +2605,7 @@ function setType(t) {
 
 function toggleKey() {
   const inp = document.getElementById('apiKey');
+  if (!inp) return;
   const btn = inp.nextElementSibling;
   if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'hide'; }
   else { inp.type = 'password'; btn.textContent = 'show'; }
@@ -2620,6 +2621,7 @@ function toggleConfig(n) {
 function toggleAdvanced() {
   const btn  = document.getElementById('advancedToggle');
   const sec  = document.getElementById('advancedSection');
+  if (!btn || !sec) return;
   const open = sec.classList.toggle('open');
   btn.classList.toggle('open', open);
 }
@@ -2881,24 +2883,32 @@ async function purchaseCredits() {
 function toggleModalOwnKey() {
   const toggle = document.getElementById('modalOwnKeyToggle');
   const body   = document.getElementById('modalOwnKeyBody');
+  if (!toggle || !body) return;
   const isOpen = toggle.classList.toggle('open');
   body.classList.toggle('visible', isOpen);
 }
 
 function saveOwnKey() {
-  const key = document.getElementById('modalApiKey').value.trim();
+  // The own-key inputs were removed; with no input there is nothing to save.
+  const modalKey = document.getElementById('modalApiKey');
+  if (!modalKey) return;
+  const key = modalKey.value.trim();
   if (!key) return;
   localStorage.setItem('byline_own_key', key);
-  document.getElementById('apiKey').value = key;
+  const sidebarKey = document.getElementById('apiKey');
+  if (sidebarKey) sidebarKey.value = key;
   // Show own key section in sidebar
-  document.getElementById('ownKeyInline').classList.add('visible');
-  document.getElementById('ownKeyToggle').classList.add('open');
+  const inline = document.getElementById('ownKeyInline');
+  const inlineToggle = document.getElementById('ownKeyToggle');
+  if (inline) inline.classList.add('visible');
+  if (inlineToggle) inlineToggle.classList.add('open');
   closeCreditsModal();
 }
 
 function toggleOwnKey() {
   const inline = document.getElementById('ownKeyInline');
   const toggle = document.getElementById('ownKeyToggle');
+  if (!inline || !toggle) return;
   const open   = inline.classList.toggle('visible');
   toggle.classList.toggle('open', open);
 }
@@ -2943,7 +2953,8 @@ function handleUrlParams() {
 
 function loadSavedOwnKey() {
   const saved = localStorage.getItem('byline_own_key');
-  if (saved) document.getElementById('apiKey').value = saved;
+  const el = document.getElementById('apiKey');
+  if (saved && el) el.value = saved;
 }
 
 // ── Core streaming call ──────────────────────────────────────────────────────
@@ -3044,7 +3055,7 @@ async function runPipeline() {
   const out1 = document.getElementById('out1');
   if (out1) out1.classList.remove('empty-state');
   
-  const ownApiKey = document.getElementById('apiKey').value.trim();
+  const ownApiKey = _ownApiKey();
   const topic     = document.getElementById('topic').value.trim();
   const keyword   = document.getElementById('keyword').value.trim();
   const audience  = document.getElementById('audience').value.trim();
@@ -3286,7 +3297,8 @@ function parseArticle(raw) {
 }
 
 // The user's own API key, if the (now removed) #apiKey input exists. Returns ''
-// when the element is absent so the preview does not throw.
+// when the element is absent, so callers do not throw. Since the input was
+// removed, nobody can supply an own key, so this is normally "".
 function _ownApiKey() {
   const el = document.getElementById('apiKey');
   return el ? (el.value || '').trim() : '';
@@ -3514,7 +3526,7 @@ async function reviseArticle() {
   const raw = document.getElementById('out6').textContent;
   if (!raw || raw.startsWith('Waiting') || raw.startsWith('Follows')) return;
 
-  const ownApiKey = document.getElementById('apiKey').value.trim();
+  const ownApiKey = _ownApiKey();
   const model     = document.getElementById('model').value;
 
   const btn       = document.getElementById('revisionBtn');
@@ -3731,7 +3743,7 @@ async function generateRemix(format) {
   const raw = document.getElementById('out6').textContent;
   if (!raw || raw.startsWith('Waiting') || raw.startsWith('Follows')) return;
 
-  const ownApiKey = document.getElementById('apiKey').value.trim();
+  const ownApiKey = _ownApiKey();
   const model     = document.getElementById('model').value;
 
   // Update chip states
